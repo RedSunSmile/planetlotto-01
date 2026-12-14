@@ -31,10 +31,10 @@ public class BasketLotto {
 
     public void validateBonusNumber(int bonus) {
         if (bonus <1 || bonus > 30) {
-            throw new IllegalArgumentException("[ERROR] 보너스 번호는 1부터 30 사이의 숫자여야 합니다.");
+            throw new IllegalArgumentException("보너스 번호는 1부터 30 사이의 숫자여야 합니다.");
         }
         if(numbers.contains(bonus)){
-            throw new IllegalArgumentException("[ERROR] 당첨 번호와 겹칩니다.");
+            throw new IllegalArgumentException("당첨 번호와 겹칩니다.");
         }
     }
 
