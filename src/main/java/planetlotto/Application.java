@@ -1,7 +1,10 @@
 package planetlotto;
 
+import planetlotto.controller.PlanetLottoController;
+
 public class Application {
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+        PlanetLottoController planetLottoController = new PlanetLottoController();
+        planetLottoController.run();
     }
 }
