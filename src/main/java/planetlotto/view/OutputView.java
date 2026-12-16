@@ -20,6 +20,19 @@ public class OutputView {
         System.out.println(output);
     }
 
+    public static void printPurchasedLottosByLine(final List<List<Integer>> lottos) {
+        final String header = String.format("%d개를 구매했습니다.", lottos.size());
+        final String output = lottos.stream()
+                .map(Object::toString)
+                .collect(Collectors.joining(
+                        System.lineSeparator(),
+                        header+System.lineSeparator(),
+                        ""
+                ));
+
+        System.out.println(output);
+    }
+
     /**
      * index 0번은 미당첨
      * index 1~5번은 1~5등
