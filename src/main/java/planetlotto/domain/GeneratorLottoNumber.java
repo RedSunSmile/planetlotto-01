@@ -8,7 +8,7 @@ import java.util.List;
 public class GeneratorLottoNumber {
 
     public List<Integer> generate() {
-        return Randoms.pickUniqueNumbersInRange(1, 30, 5);
+        return Randoms.pickUniqueNumbersInRange(LottoNumberRule.MIN_NUMBER, LottoNumberRule.MAX_NUMBER, LottoNumberRule.LOTTO_SIZE);
     }
 
     public List<BasketLotto> makeLottoOfPieces(int count) {

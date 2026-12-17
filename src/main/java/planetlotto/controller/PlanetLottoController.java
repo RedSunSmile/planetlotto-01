@@ -6,8 +6,6 @@ import planetlotto.domain.CountInEachRank;
 import planetlotto.domain.GeneratorLottoNumber;
 import planetlotto.view.InputView;
 import planetlotto.view.OutputView;
-
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -34,14 +32,15 @@ public class PlanetLottoController {
         int counts = basketMoney.piecesOfFiveHundred();
         GeneratorLottoNumber generatorLottoNumber = new GeneratorLottoNumber();
         List<BasketLotto> lottos = generatorLottoNumber.makeLottoOfPieces(counts);
-        List<List<Integer>> numbers = new ArrayList<>();
-        for (BasketLotto lotto : lottos) {
-            numbers.add(lotto.takeNumbers());
-        }
-        OutputView.printPurchasedLottosByLine(numbers);
+        printResult(lottos);
         return lottos;
     }
 
+    private static void printResult(List<BasketLotto> lottos) {
+        OutputView.printPurchasedLottosByLine(lottos.stream()
+                .map(BasketLotto::takeNumbers)
+                .toList());
+    }
     private BasketMoney retryPurchasedAmount() {
         while (true) {
             try {

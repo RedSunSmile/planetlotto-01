@@ -2,7 +2,8 @@ package planetlotto.domain;
 
 public class BasketMoney {
 
-   private final int coins;
+    private final int coins;
+    private static final int LOTTO_PRICE = 500;
 
     public BasketMoney(int coins) {
         validateCoin(coins);
@@ -11,8 +12,8 @@ public class BasketMoney {
     }
 
     private void validateCoin(int coins) {
-        if(coins%500 !=0){
-         throw new IllegalArgumentException("로또 1장의 가격은 500원입니다.");
+        if (coins % LOTTO_PRICE != 0) {
+            throw new IllegalArgumentException("로또 1장의 가격은 500원입니다.");
         }
     }
 
@@ -23,6 +24,6 @@ public class BasketMoney {
     }
 
     public int piecesOfFiveHundred() {
-        return coins/500;
+        return coins / LOTTO_PRICE;
     }
 }

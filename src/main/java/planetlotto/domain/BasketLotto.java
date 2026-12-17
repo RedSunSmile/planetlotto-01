@@ -22,36 +22,28 @@ public class BasketLotto {
     }
 
     private void validateRange(List<Integer> numbers) {
-        for (int number : numbers) {
-            if (number < 1 || number > 30) {
-                throw new IllegalArgumentException("로또 번호는 1부터 30 사이의 숫자여야 합니다.");
-            }
+        if (numbers.stream().anyMatch(number -> number < LottoNumberRule.MIN_NUMBER || number > LottoNumberRule.MAX_NUMBER)) {
+            throw new IllegalArgumentException("로또 번호는 1부터 30 사이의 숫자여야 합니다.");
         }
     }
 
     public void validateBonusNumber(int bonus) {
-        if (bonus <1 || bonus > 30) {
-            throw new IllegalArgumentException("보너스 번호는 1부터 30 사이의 숫자여야 합니다.");
-        }
-        if(numbers.contains(bonus)){
+        validateRange(List.of(bonus));
+        if (numbers.contains(bonus)) {
             throw new IllegalArgumentException("당첨 번호와 겹칩니다.");
         }
     }
 
     private void validateSize(List<Integer> numbers) {
-        if (numbers.size() != 5) {
+        if (numbers.size() != LottoNumberRule.LOTTO_SIZE) {
             throw new IllegalArgumentException("로또 번호는 5개 숫자여야 합니다.");
         }
     }
 
     public int checkMatchingCount(List<Integer> winningNumbers) {
-        int count = 0;
-        for (int number : numbers) {
-            if (winningNumbers.contains(number)) {
-                count++;
-            }
-        }
-        return count;
+        return (int) numbers.stream()
+                .filter(number -> winningNumbers.contains(number))
+                .count();
     }
 
     public List<Integer> takeNumbers() {
